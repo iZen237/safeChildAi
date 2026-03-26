@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 820" width="900" height="820" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6A1B9A"/>
+      <stop offset="100%" style="stop-color:#4A148C"/>
+    </linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="115%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000020"/>
+    </filter>
+    <marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1565C0"/></marker>
+    <marker id="aG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2E7D32"/></marker>
+    <marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#F57C00"/></marker>
+    <marker id="aR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#C62828"/></marker>
+    <marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6A1B9A"/></marker>
+    <marker id="aGr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#90A4AE"/></marker>
+  </defs>
+
+  <!-- FOND -->
+  <rect width="900" height="820" fill="#F8F9FF" rx="0"/>
+
+  <!-- HEADER -->
+  <rect x="0" y="0" width="900" height="65" fill="url(#hg)"/>
+  <text x="450" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="white">🤖 Flux de Filtrage IA — SafeChild AI</text>
+  <text x="450" y="48" text-anchor="middle" font-size="10" fill="white" opacity="0.85">Comment l'intelligence artificielle analyse et filtre chaque URL visitée par l'enfant</text>
+  <rect x="0" y="63" width="900" height="3" fill="#F57C00"/>
+
+  <!-- ETAPE 1: DECLENCHEMENT -->
+  <text x="450" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#455A64">① DÉCLENCHEMENT</text>
+  <rect x="200" y="100" width="500" height="52" rx="12" fill="#E3F2FD" stroke="#1565C0" stroke-width="2" filter="url(#sh)"/>
+  <text x="450" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#1565C0">👶 L'enfant visite un site web ou ouvre une application</text>
+  <text x="450" y="142" text-anchor="middle" font-size="10" fill="#455A64">L'app Flutter capture l'URL automatiquement et envoie une requête à l'API</text>
+
+  <!-- FLECHE 1->2 -->
+  <line x1="450" y1="152" x2="450" y2="174" stroke="#1565C0" stroke-width="2.5" marker-end="url(#aB)"/>
+  <text x="465" y="167" font-size="9" fill="#1565C0" font-style="italic">POST /filter/check-url</text>
+
+  <!-- ETAPE 2: RECEPTION API -->
+  <text x="450" y="198" text-anchor="middle" font-size="11" font-weight="bold" fill="#F57C00">② RÉCEPTION PAR L'API FASTAPI</text>
+  <rect x="200" y="206" width="500" height="52" rx="12" fill="#FFF3E0" stroke="#F57C00" stroke-width="2" filter="url(#sh)"/>
+  <text x="450" y="228" text-anchor="middle" font-size="12" font-weight="bold" fill="#F57C00">📡 API FastAPI — Endpoint /filter/check-url</text>
+  <text x="450" y="248" text-anchor="middle" font-size="9.5" fill="#455A64">Authentification JWT vérifiée • Données validées (Pydantic) • Transmis au ContentFilterService</text>
+
+  <!-- FLECHE 2->3 -->
+  <line x1="450" y1="258" x2="450" y2="278" stroke="#6A1B9A" stroke-width="2.5" marker-end="url(#aP)"/>
+
+  <!-- ETAPE 3: MOTEUR IA -->
+  <text x="450" y="300" text-anchor="middle" font-size="11" font-weight="bold" fill="#6A1B9A">③ MOTEUR IA — ANALYSE MULTI-NIVEAUX</text>
+  <rect x="25" y="308" width="850" height="135" rx="12" fill="white" stroke="#6A1B9A" stroke-width="2" filter="url(#sh)"/>
+
+  <!-- Module 1: Domaine -->
+  <rect x="45" y="322" width="190" height="108" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="140" y="342" text-anchor="middle" font-size="10" font-weight="bold" fill="#6A1B9A">🔗 Niveau 1</text>
+  <text x="140" y="358" text-anchor="middle" font-size="9" font-weight="bold" fill="#6A1B9A">Analyse Domaine</text>
+  <line x1="55" y1="364" x2="225" y2="364" stroke="#6A1B9A" stroke-width="0.5" opacity="0.4"/>
+  <text x="140" y="378" text-anchor="middle" font-size="8" fill="#455A64">• Liste noire globale</text>
+  <text x="140" y="392" text-anchor="middle" font-size="8" fill="#455A64">• Domaines adultes connus</text>
+  <text x="140" y="406" text-anchor="middle" font-size="8" fill="#455A64">• Règles personnalisées</text>
+  <text x="140" y="420" text-anchor="middle" font-size="8" fill="#C62828" font-weight="bold">Résultat: BLOQUÉ / OK</text>
+
+  <!-- Module 2: URL -->
+  <rect x="250" y="322" width="190" height="108" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="345" y="342" text-anchor="middle" font-size="10" font-weight="bold" fill="#6A1B9A">🔍 Niveau 2</text>
+  <text x="345" y="358" text-anchor="middle" font-size="9" font-weight="bold" fill="#6A1B9A">Analyse URL</text>
+  <line x1="260" y1="364" x2="430" y2="364" stroke="#6A1B9A" stroke-width="0.5" opacity="0.4"/>
+  <text x="345" y="378" text-anchor="middle" font-size="8" fill="#455A64">• Mots-clés dans l'URL</text>
+  <text x="345" y="392" text-anchor="middle" font-size="8" fill="#455A64">• Patterns suspects</text>
+  <text x="345" y="406" text-anchor="middle" font-size="8" fill="#455A64">• Sous-domaines analysés</text>
+  <text x="345" y="420" text-anchor="middle" font-size="8" fill="#F57C00" font-weight="bold">Score: 0.0 – 1.0</text>
+
+  <!-- Module 3: Contenu -->
+  <rect x="455" y="322" width="190" height="108" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="550" y="342" text-anchor="middle" font-size="10" font-weight="bold" fill="#6A1B9A">📝 Niveau 3</text>
+  <text x="550" y="358" text-anchor="middle" font-size="9" font-weight="bold" fill="#6A1B9A">Analyse Texte</text>
+  <line x1="465" y1="364" x2="635" y2="364" stroke="#6A1B9A" stroke-width="0.5" opacity="0.4"/>
+  <text x="550" y="378" text-anchor="middle" font-size="8" fill="#455A64">• NLP multilingue</text>
+  <text x="550" y="392" text-anchor="middle" font-size="8" fill="#455A64">• FR • EN • Pidgin</text>
+  <text x="550" y="406" text-anchor="middle" font-size="8" fill="#455A64">• Ewondo • Fulfulde</text>
+  <text x="550" y="420" text-anchor="middle" font-size="8" fill="#2E7D32" font-weight="bold">Catégorie détectée</text>
+
+  <!-- Module 4: Score final -->
+  <rect x="660" y="322" width="195" height="108" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="757" y="342" text-anchor="middle" font-size="10" font-weight="bold" fill="#6A1B9A">📋 Niveau 4</text>
+  <text x="757" y="358" text-anchor="middle" font-size="9" font-weight="bold" fill="#6A1B9A">Score Final</text>
+  <line x1="670" y1="364" x2="845" y2="364" stroke="#6A1B9A" stroke-width="0.5" opacity="0.4"/>
+  <text x="757" y="378" text-anchor="middle" font-size="8" fill="#455A64">• Fusion des scores</text>
+  <text x="757" y="392" text-anchor="middle" font-size="8" fill="#455A64">• Seuil de confiance</text>
+  <text x="757" y="406" text-anchor="middle" font-size="8" fill="#455A64">• Décision finale</text>
+  <text x="757" y="420" text-anchor="middle" font-size="8" fill="#6A1B9A" font-weight="bold">is_blocked: true/false</text>
+
+  <!-- FLECHE IA -> CATEGORIES -->
+  <line x1="450" y1="443" x2="450" y2="463" stroke="#6A1B9A" stroke-width="2.5" marker-end="url(#aP)"/>
+
+  <!-- CATEGORIES DETECTEES -->
+  <text x="450" y="483" text-anchor="middle" font-size="11" font-weight="bold" fill="#455A64">④ CATÉGORIES DÉTECTÉES</text>
+  <rect x="25" y="490" width="850" height="48" rx="10" fill="white" stroke="#ECEFF1" stroke-width="1.5"/>
+  <!-- Chips categories -->
+  <rect x="40" y="502" width="110" height="26" rx="13" fill="#FFEBEE" stroke="#C62828" stroke-width="1"/>
+  <text x="95" y="519" text-anchor="middle" font-size="9" font-weight="bold" fill="#C62828">🔞 adult_content</text>
+  <rect x="162" y="502" width="90" height="26" rx="13" fill="#FFEBEE" stroke="#C62828" stroke-width="1"/>
+  <text x="207" y="519" text-anchor="middle" font-size="9" font-weight="bold" fill="#C62828">⚔️ violence</text>
+  <rect x="264" y="502" width="100" height="26" rx="13" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1"/>
+  <text x="314" y="519" text-anchor="middle" font-size="9" font-weight="bold" fill="#6A1B9A">💬 hate_speech</text>
+  <rect x="376" y="502" width="90" height="26" rx="13" fill="#FFF3E0" stroke="#F57C00" stroke-width="1"/>
+  <text x="421" y="519" text-anchor="middle" font-size="9" font-weight="bold" fill="#F57C00">🎰 gambling</text>
+  <rect x="478" y="502" width="70" height="26" rx="13" fill="#EDE7F6" stroke="#4A148C" stroke-width="1"/>
+  <text x="513" y="519" text-anchor="middle" font-size="9" font-weight="bold" fill="#4A148C">💊 drugs</text>
+  <rect x="560" y="502" width="110" height="26" rx="13" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1"/>
+  <text x="615" y="519" text-anchor="middle" font-size="9" font-weight="bold" fill="#2E7D32">📚 educational</text>
+  <rect x="682" y="502" width="105" height="26" rx="13" fill="#E3F2FD" stroke="#1565C0" stroke-width="1"/>
+  <text x="734" y="519" text-anchor="middle" font-size="9" font-weight="bold" fill="#1565C0">📱 social_media</text>
+  <rect x="799" y="502" width="65" height="26" rx="13" fill="#E0F2F1" stroke="#00695C" stroke-width="1"/>
+  <text x="831" y="519" text-anchor="middle" font-size="9" font-weight="bold" fill="#00695C">🎮 gaming</text>
+
+  <!-- FLECHE -> DECISION -->
+  <line x1="450" y1="538" x2="450" y2="558" stroke="#455A64" stroke-width="2.5" marker-end="url(#aGr)"/>
+
+  <!-- LOSANGE DECISION -->
+  <text x="450" y="577" text-anchor="middle" font-size="11" font-weight="bold" fill="#455A64">⑤ DÉCISION</text>
+  <polygon points="450,588 520,625 450,662 380,625" fill="#F9A825" stroke="#F57F17" stroke-width="2" filter="url(#sh)"/>
+  <text x="450" y="621" text-anchor="middle" font-size="11" font-weight="bold" fill="#3E2723">Bloqué ?</text>
+  <text x="450" y="637" text-anchor="middle" font-size="9" fill="#3E2723">score &gt; seuil</text>
+
+  <!-- BRANCHE OUI (GAUCHE) -->
+  <line x1="380" y1="625" x2="200" y2="625" stroke="#C62828" stroke-width="2.5" marker-end="url(#aR)"/>
+  <text x="290" y="618" text-anchor="middle" font-size="10" font-weight="bold" fill="#C62828">OUI 🚫</text>
+
+  <rect x="25" y="660" width="350" height="130" rx="12" fill="#FFEBEE" stroke="#C62828" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="200" y="683" text-anchor="middle" font-size="12" font-weight="bold" fill="#C62828">🚫 SITE BLOQUÉ</text>
+  <line x1="40" y1="690" x2="360" y2="690" stroke="#C62828" stroke-width="0.5" opacity="0.4"/>
+  <text x="200" y="708" text-anchor="middle" font-size="9" fill="#455A64">① Page de blocage affichée à l'enfant</text>
+  <text x="200" y="724" text-anchor="middle" font-size="9" fill="#455A64">② Alerte push envoyée au parent</text>
+  <text x="200" y="740" text-anchor="middle" font-size="9" fill="#455A64">③ Événement enregistré en base de données</text>
+  <text x="200" y="756" text-anchor="middle" font-size="9" fill="#455A64">④ Inclu dans le rapport hebdomadaire</text>
+  <text x="200" y="772" text-anchor="middle" font-size="9" fill="#455A64">⑤ Score de confiance conservé pour l'IA</text>
+
+  <!-- BRANCHE NON (DROITE) -->
+  <line x1="520" y1="625" x2="700" y2="625" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#aG)"/>
+  <text x="610" y="618" text-anchor="middle" font-size="10" font-weight="bold" fill="#2E7D32">NON ✅</text>
+
+  <rect x="525" y="660" width="350" height="130" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="700" y="683" text-anchor="middle" font-size="12" font-weight="bold" fill="#2E7D32">✅ SITE AUTORISÉ</text>
+  <line x1="540" y1="690" x2="860" y2="690" stroke="#2E7D32" stroke-width="0.5" opacity="0.4"/>
+  <text x="700" y="708" text-anchor="middle" font-size="9" fill="#455A64">① Navigation autorisée normalement</text>
+  <text x="700" y="724" text-anchor="middle" font-size="9" fill="#455A64">② Visite enregistrée (domaine, catégorie)</text>
+  <text x="700" y="740" text-anchor="middle" font-size="9" fill="#455A64">③ Temps d'écran comptabilisé</text>
+  <text x="700" y="756" text-anchor="middle" font-size="9" fill="#455A64">④ Catégorie notée pour les rapports</text>
+  <text x="700" y="772" text-anchor="middle" font-size="9" fill="#455A64">⑤ Aucune alerte générée</text>
+
+  <!-- NOTE MULTILINGUE -->
+  <rect x="25" y="798" width="850" height="18" rx="6" fill="#FFF3E0" stroke="#F57C00" stroke-width="1"/>
+  <text x="450" y="811" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#F57C00">🌍 Mots-clés multilingues : Français • English • Pidgin Camerounais • Ewondo • Bamiléké • Fulfulde — Adapté au contexte camerounais</text>
+</svg>

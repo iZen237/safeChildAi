@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F0F4F8"/>
+      <stop offset="100%" style="stop-color:#E3F2FD"/>
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1565C0"/>
+      <stop offset="100%" style="stop-color:#0D47A1"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000022"/>
+    </filter>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#1565C0"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#F57C00"/>
+    </marker>
+    <marker id="arrowGrey" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#90A4AE"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#C62828"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#6A1B9A"/>
+    </marker>
+  </defs>
+
+  <!-- FOND -->
+  <rect width="1200" height="900" fill="url(#bgGrad)" rx="0"/>
+
+  <!-- TITRE PRINCIPAL -->
+  <rect x="0" y="0" width="1200" height="70" fill="url(#headerGrad)"/>
+  <circle cx="60" cy="35" r="22" fill="white" opacity="0.15"/>
+  <text x="60" y="41" text-anchor="middle" font-size="22" fill="white">🛡️</text>
+  <text x="620" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="white">SafeChild AI — Architecture Complète du Système</text>
+  <text x="620" y="52" text-anchor="middle" font-size="11" fill="white" opacity="0.85">Application Mobile Flutter • Backend FastAPI • Moteur IA • Base de Données • Intégrations — Made in Cameroun 🇨🇲</text>
+  <rect x="0" y="68" width="1200" height="3" fill="#F57C00"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- COUCHE 1 : UTILISATEURS                        -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="620" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565C0">① COUCHE UTILISATEURS</text>
+
+  <!-- Parent -->
+  <rect x="60" y="108" width="200" height="65" rx="12" fill="#E3F2FD" stroke="#1565C0" stroke-width="2" filter="url(#shadow)"/>
+  <text x="160" y="132" text-anchor="middle" font-size="20">👨‍👩‍👧</text>
+  <text x="160" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565C0">Parent</text>
+  <text x="160" y="167" text-anchor="middle" font-size="9" fill="#455A64">Supervise, configure, reçoit alertes</text>
+
+  <!-- Enfant -->
+  <rect x="290" y="108" width="200" height="65" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" filter="url(#shadow)"/>
+  <text x="390" y="132" text-anchor="middle" font-size="20">👶</text>
+  <text x="390" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#2E7D32">Enfant</text>
+  <text x="390" y="167" text-anchor="middle" font-size="9" fill="#455A64">Navigue, temps écran limité</text>
+
+  <!-- Ecole -->
+  <rect x="520" y="108" width="200" height="65" rx="12" fill="#FFF3E0" stroke="#F57C00" stroke-width="2" filter="url(#shadow)"/>
+  <text x="620" y="132" text-anchor="middle" font-size="20">🏫</text>
+  <text x="620" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#F57C00">École / Cybercafé</text>
+  <text x="620" y="167" text-anchor="middle" font-size="9" fill="#455A64">Contrôle réseau collectif</text>
+
+  <!-- Administrateur -->
+  <rect x="750" y="108" width="200" height="65" rx="12" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="2" filter="url(#shadow)"/>
+  <text x="850" y="132" text-anchor="middle" font-size="20">👨‍💼</text>
+  <text x="850" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#6A1B9A">Administrateur</text>
+  <text x="850" y="167" text-anchor="middle" font-size="9" fill="#455A64">Gestion plateforme, IA</text>
+
+  <!-- Cameroun tag -->
+  <rect x="980" y="108" width="185" height="65" rx="12" fill="#FFEBEE" stroke="#C62828" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1072" y="132" text-anchor="middle" font-size="16">🇨🇲</text>
+  <text x="1072" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#C62828">Made in Cameroun</text>
+  <text x="1072" y="167" text-anchor="middle" font-size="9" fill="#455A64">MTN, Orange, Langues locales</text>
+
+  <!-- Fleches couche 1 -> couche 2 -->
+  <line x1="160" y1="173" x2="160" y2="200" stroke="#90A4AE" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowGrey)"/>
+  <line x1="390" y1="173" x2="390" y2="200" stroke="#90A4AE" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowGrey)"/>
+  <line x1="620" y1="173" x2="620" y2="200" stroke="#90A4AE" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowGrey)"/>
+  <line x1="850" y1="173" x2="850" y2="200" stroke="#90A4AE" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowGrey)"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- COUCHE 2 : APPLICATION MOBILE FLUTTER          -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <rect x="40" y="208" width="1120" height="110" rx="14" fill="white" stroke="#1E88E5" stroke-width="2" filter="url(#shadow)"/>
+  <text x="620" y="228" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565C0">② APPLICATION MOBILE — Flutter (iOS &amp; Android)</text>
+
+  <!-- Ecrans Flutter -->
+  <rect x="60" y="236" width="155" height="68" rx="10" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="137" y="258" text-anchor="middle" font-size="15">🔐</text>
+  <text x="137" y="275" text-anchor="middle" font-size="10" font-weight="bold" fill="#1565C0">Login / Register</text>
+  <text x="137" y="290" text-anchor="middle" font-size="8" fill="#455A64">JWT • flutter_secure_storage</text>
+  <text x="137" y="302" text-anchor="middle" font-size="8" fill="#455A64">Tél. +237 Cameroun</text>
+
+  <rect x="230" y="236" width="155" height="68" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="307" y="258" text-anchor="middle" font-size="15">🏠</text>
+  <text x="307" y="275" text-anchor="middle" font-size="10" font-weight="bold" fill="#2E7D32">Dashboard Parent</text>
+  <text x="307" y="290" text-anchor="middle" font-size="8" fill="#455A64">Enfants • Alertes • Stats</text>
+  <text x="307" y="302" text-anchor="middle" font-size="8" fill="#455A64">Provider • GoRouter</text>
+
+  <rect x="400" y="236" width="155" height="68" rx="10" fill="#FFF3E0" stroke="#F57C00" stroke-width="1.5"/>
+  <text x="477" y="258" text-anchor="middle" font-size="15">👶</text>
+  <text x="477" y="275" text-anchor="middle" font-size="10" font-weight="bold" fill="#F57C00">Gestion Enfants</text>
+  <text x="477" y="290" text-anchor="middle" font-size="8" fill="#455A64">Profils • Limites écran</text>
+  <text x="477" y="302" text-anchor="middle" font-size="8" fill="#455A64">Niveau restriction</text>
+
+  <rect x="570" y="236" width="155" height="68" rx="10" fill="#FFEBEE" stroke="#C62828" stroke-width="1.5"/>
+  <text x="647" y="258" text-anchor="middle" font-size="15">🔔</text>
+  <text x="647" y="275" text-anchor="middle" font-size="10" font-weight="bold" fill="#C62828">Alertes Temps Réel</text>
+  <text x="647" y="290" text-anchor="middle" font-size="8" fill="#455A64">Push • Email • Badge</text>
+  <text x="647" y="302" text-anchor="middle" font-size="8" fill="#455A64">Sévérité: High/Med/Low</text>
+
+  <rect x="740" y="236" width="155" height="68" rx="10" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="817" y="258" text-anchor="middle" font-size="15">📊</text>
+  <text x="817" y="275" text-anchor="middle" font-size="10" font-weight="bold" fill="#6A1B9A">Rapports</text>
+  <text x="817" y="290" text-anchor="middle" font-size="8" fill="#455A64">fl_chart • Camembert</text>
+  <text x="817" y="302" text-anchor="middle" font-size="8" fill="#455A64">Hebdo • Mensuel</text>
+
+  <rect x="910" y="236" width="230" height="68" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="1025" y="258" text-anchor="middle" font-size="15">🎮</text>
+  <text x="1025" y="275" text-anchor="middle" font-size="10" font-weight="bold" fill="#2E7D32">Mode Enfant</text>
+  <text x="1025" y="290" text-anchor="middle" font-size="8" fill="#455A64">Interface ludique simplifiée</text>
+  <text x="1025" y="302" text-anchor="middle" font-size="8" fill="#455A64">Temps restant • Sites autorisés</text>
+
+  <!-- Fleches couche 2 -> couche 3 -->
+  <line x1="620" y1="318" x2="620" y2="345" stroke="#1565C0" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="635" y="335" font-size="9" fill="#1565C0">HTTPS / REST</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- COUCHE 3 : API FASTAPI                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <rect x="40" y="353" width="1120" height="85" rx="14" fill="white" stroke="#F57C00" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="620" y="373" text-anchor="middle" font-size="12" font-weight="bold" fill="#F57C00">③ API REST — FastAPI + JWT + CORS</text>
+
+  <rect x="62" y="381" width="160" height="42" rx="8" fill="#FFF3E0" stroke="#F57C00" stroke-width="1.5"/>
+  <text x="142" y="397" text-anchor="middle" font-size="9" font-weight="bold" fill="#F57C00">POST /auth/register</text>
+  <text x="142" y="413" text-anchor="middle" font-size="9" font-weight="bold" fill="#F57C00">POST /auth/login</text>
+
+  <rect x="237" y="381" width="160" height="42" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="317" y="397" text-anchor="middle" font-size="9" font-weight="bold" fill="#2E7D32">GET /children</text>
+  <text x="317" y="413" text-anchor="middle" font-size="9" font-weight="bold" fill="#2E7D32">POST /children</text>
+
+  <rect x="412" y="381" width="200" height="42" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="512" y="397" text-anchor="middle" font-size="9" font-weight="bold" fill="#1565C0">POST /filter/check-url</text>
+  <text x="512" y="413" text-anchor="middle" font-size="9" font-weight="bold" fill="#1565C0">POST /filter/check-text</text>
+
+  <rect x="627" y="381" width="160" height="42" rx="8" fill="#FFEBEE" stroke="#C62828" stroke-width="1.5"/>
+  <text x="707" y="397" text-anchor="middle" font-size="9" font-weight="bold" fill="#C62828">GET /alerts</text>
+  <text x="707" y="413" text-anchor="middle" font-size="9" font-weight="bold" fill="#C62828">PUT /alerts/{id}/read</text>
+
+  <rect x="802" y="381" width="160" height="42" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="882" y="397" text-anchor="middle" font-size="9" font-weight="bold" fill="#6A1B9A">GET /reports/weekly</text>
+  <text x="882" y="413" text-anchor="middle" font-size="9" font-weight="bold" fill="#6A1B9A">GET /reports/daily</text>
+
+  <rect x="977" y="381" width="170" height="42" rx="8" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.5"/>
+  <text x="1062" y="397" text-anchor="middle" font-size="9" font-weight="bold" fill="#455A64">POST /filter/report</text>
+  <text x="1062" y="413" text-anchor="middle" font-size="9" font-weight="bold" fill="#455A64">GET /health</text>
+
+  <!-- Fleches API -> Services -->
+  <line x1="300" y1="438" x2="300" y2="460" stroke="#90A4AE" stroke-width="1.5" marker-end="url(#arrowGrey)"/>
+  <line x1="512" y1="438" x2="512" y2="460" stroke="#90A4AE" stroke-width="1.5" marker-end="url(#arrowGrey)"/>
+  <line x1="707" y1="438" x2="707" y2="460" stroke="#90A4AE" stroke-width="1.5" marker-end="url(#arrowGrey)"/>
+  <line x1="900" y1="438" x2="900" y2="460" stroke="#90A4AE" stroke-width="1.5" marker-end="url(#arrowGrey)"/>
+
+  <!-- COUCHE 4 : SERVICES BACKEND -->
+  <rect x="40" y="468" width="1120" height="85" rx="14" fill="white" stroke="#C62828" stroke-width="2" filter="url(#shadow)"/>
+  <text x="620" y="488" text-anchor="middle" font-size="12" font-weight="bold" fill="#C62828">④ SERVICES BACKEND — Python 3.10+</text>
+
+  <rect x="62" y="496" width="170" height="44" rx="8" fill="#FFEBEE" stroke="#C62828" stroke-width="1.5"/>
+  <text x="147" y="514" text-anchor="middle" font-size="10" font-weight="bold" fill="#C62828">🔑 Auth Service</text>
+  <text x="147" y="530" text-anchor="middle" font-size="8" fill="#455A64">bcrypt • JWT • Sessions</text>
+
+  <rect x="248" y="496" width="170" height="44" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="333" y="514" text-anchor="middle" font-size="10" font-weight="bold" fill="#2E7D32">👶 Children Service</text>
+  <text x="333" y="530" text-anchor="middle" font-size="8" fill="#455A64">CRUD • Stats • Config</text>
+
+  <rect x="434" y="496" width="170" height="44" rx="8" fill="#FFF3E0" stroke="#F57C00" stroke-width="1.5"/>
+  <text x="519" y="514" text-anchor="middle" font-size="10" font-weight="bold" fill="#F57C00">🚨 Alert Service</text>
+  <text x="519" y="530" text-anchor="middle" font-size="8" fill="#455A64">Création • Push • Email</text>
+
+  <rect x="620" y="496" width="170" height="44" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="705" y="514" text-anchor="middle" font-size="10" font-weight="bold" fill="#6A1B9A">📈 Report Service</text>
+  <text x="705" y="530" text-anchor="middle" font-size="8" fill="#455A64">Hebdo • Journalier • Stats</text>
+
+  <rect x="806" y="496" width="170" height="44" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="891" y="514" text-anchor="middle" font-size="10" font-weight="bold" fill="#1565C0">🔍 Filter Service</text>
+  <text x="891" y="530" text-anchor="middle" font-size="8" fill="#455A64">URL • Texte • Domaine</text>
+
+  <rect x="992" y="496" width="155" height="44" rx="8" fill="#ECEFF1" stroke="#455A64" stroke-width="1.5"/>
+  <text x="1069" y="514" text-anchor="middle" font-size="10" font-weight="bold" fill="#455A64">🤖 AI Classifier</text>
+  <text x="1069" y="530" text-anchor="middle" font-size="8" fill="#455A64">ML • Mots-clés • Scoring</text>
+
+  <!-- Fleches services -> IA -->
+  <line x1="520" y1="553" x2="520" y2="573" stroke="#6A1B9A" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <line x1="891" y1="553" x2="891" y2="573" stroke="#6A1B9A" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <line x1="1069" y1="553" x2="1069" y2="573" stroke="#6A1B9A" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+  <!-- COUCHE 5 : MOTEUR IA -->
+  <rect x="40" y="581" width="1120" height="90" rx="14" fill="white" stroke="#6A1B9A" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="620" y="601" text-anchor="middle" font-size="12" font-weight="bold" fill="#6A1B9A">⑤ MOTEUR IA — Analyse et Filtrage de Contenu</text>
+
+  <rect x="62" y="609" width="200" height="50" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="162" y="629" text-anchor="middle" font-size="10" font-weight="bold" fill="#6A1B9A">🔗 Analyse URL</text>
+  <text x="162" y="644" text-anchor="middle" font-size="8" fill="#455A64">Domaine • Liste noire</text>
+  <text x="162" y="656" text-anchor="middle" font-size="8" fill="#455A64">Mots-clés dans URL</text>
+
+  <rect x="278" y="609" width="200" height="50" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="378" y="629" text-anchor="middle" font-size="10" font-weight="bold" fill="#6A1B9A">📝 Analyse Texte</text>
+  <text x="378" y="644" text-anchor="middle" font-size="8" fill="#455A64">Contenu page • Titre</text>
+  <text x="378" y="656" text-anchor="middle" font-size="8" fill="#455A64">NLP multilingue</text>
+
+  <rect x="494" y="609" width="230" height="50" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="609" y="629" text-anchor="middle" font-size="10" font-weight="bold" fill="#6A1B9A">🏷️ Classification</text>
+  <text x="609" y="644" text-anchor="middle" font-size="8" fill="#455A64">adult • violence • gambling</text>
+  <text x="609" y="656" text-anchor="middle" font-size="8" fill="#455A64">drugs • hate_speech • edu</text>
+
+  <rect x="740" y="609" width="200" height="50" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="840" y="629" text-anchor="middle" font-size="10" font-weight="bold" fill="#6A1B9A">🌍 Multilingue</text>
+  <text x="840" y="644" text-anchor="middle" font-size="8" fill="#455A64">Français • English</text>
+  <text x="840" y="656" text-anchor="middle" font-size="8" fill="#455A64">Pidgin • Ewondo • Fulfulde</text>
+
+  <rect x="956" y="609" width="190" height="50" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="1051" y="629" text-anchor="middle" font-size="10" font-weight="bold" fill="#6A1B9A">📋 Score Confiance</text>
+  <text x="1051" y="644" text-anchor="middle" font-size="8" fill="#455A64">0.0 — 1.0</text>
+  <text x="1051" y="656" text-anchor="middle" font-size="8" fill="#455A64">Seuil configurable</text>
+
+  <!-- Fleches IA -> BDD -->
+  <line x1="400" y1="671" x2="400" y2="693" stroke="#F57C00" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <line x1="700" y1="671" x2="700" y2="693" stroke="#F57C00" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <line x1="1000" y1="671" x2="1000" y2="693" stroke="#F57C00" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+  <!-- COUCHE 6 : BASE DE DONNEES -->
+  <rect x="40" y="701" width="1120" height="80" rx="14" fill="white" stroke="#1565C0" stroke-width="2" filter="url(#shadow)"/>
+  <text x="620" y="720" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565C0">⑥ BASE DE DONNEES — SQLite MVP → PostgreSQL Production</text>
+
+  <rect x="62" y="728" width="155" height="40" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="139" y="744" text-anchor="middle" font-size="9" font-weight="bold" fill="#1565C0">👤 users</text>
+  <text x="139" y="760" text-anchor="middle" font-size="7.5" fill="#455A64">id • email • password • phone</text>
+
+  <rect x="232" y="728" width="155" height="40" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="309" y="744" text-anchor="middle" font-size="9" font-weight="bold" fill="#2E7D32">👶 children</text>
+  <text x="309" y="760" text-anchor="middle" font-size="7.5" fill="#455A64">id • parent_id • age • limit</text>
+
+  <rect x="402" y="728" width="170" height="40" rx="8" fill="#FFEBEE" stroke="#C62828" stroke-width="1.5"/>
+  <text x="487" y="744" text-anchor="middle" font-size="9" font-weight="bold" fill="#C62828">🚨 alerts</text>
+  <text x="487" y="760" text-anchor="middle" font-size="7.5" fill="#455A64">id • child_id • type • severity</text>
+
+  <rect x="587" y="728" width="200" height="40" rx="8" fill="#FFF3E0" stroke="#F57C00" stroke-width="1.5"/>
+  <text x="687" y="744" text-anchor="middle" font-size="9" font-weight="bold" fill="#F57C00">🌐 browsing_history</text>
+  <text x="687" y="760" text-anchor="middle" font-size="7.5" fill="#455A64">id • child_id • url • blocked</text>
+
+  <rect x="802" y="728" width="175" height="40" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="889" y="744" text-anchor="middle" font-size="9" font-weight="bold" fill="#6A1B9A">💳 subscriptions</text>
+  <text x="889" y="760" text-anchor="middle" font-size="7.5" fill="#455A64">id • user_id • plan • price</text>
+
+  <rect x="992" y="728" width="155" height="40" rx="8" fill="#ECEFF1" stroke="#455A64" stroke-width="1.5"/>
+  <text x="1069" y="744" text-anchor="middle" font-size="9" font-weight="bold" fill="#455A64">🚫 blocked_sites</text>
+  <text x="1069" y="760" text-anchor="middle" font-size="7.5" fill="#455A64">domain • category • global</text>
+
+  <!-- Fleches BDD -> Intégrations -->
+  <line x1="620" y1="781" x2="620" y2="803" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- COUCHE 7 : INTÉGRATIONS EXTERNES -->
+  <rect x="40" y="811" width="1120" height="70" rx="14" fill="white" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6,3" filter="url(#shadow)"/>
+  <text x="620" y="831" text-anchor="middle" font-size="12" font-weight="bold" fill="#2E7D32">⑦ INTÉGRATIONS EXTERNES &amp; SERVICES CAMEROUNAIS</text>
+
+  <rect x="65" y="839" width="170" height="34" rx="8" fill="#FFFDE7" stroke="#F9A825" stroke-width="1.5"/>
+  <text x="150" y="852" text-anchor="middle" font-size="9" font-weight="bold" fill="#F57F17">📱 MTN Mobile Money</text>
+  <text x="150" y="867" text-anchor="middle" font-size="7.5" fill="#455A64">Paiement abonnements</text>
+
+  <rect x="250" y="839" width="170" height="34" rx="8" fill="#FFF3E0" stroke="#F57C00" stroke-width="1.5"/>
+  <text x="335" y="852" text-anchor="middle" font-size="9" font-weight="bold" fill="#F57C00">🟠 Orange Money</text>
+  <text x="335" y="867" text-anchor="middle" font-size="7.5" fill="#455A64">Paiement abonnements</text>
+
+  <rect x="435" y="839" width="160" height="34" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="515" y="852" text-anchor="middle" font-size="9" font-weight="bold" fill="#1565C0">📧 SMTP Email</text>
+  <text x="515" y="867" text-anchor="middle" font-size="7.5" fill="#455A64">Alertes • Rapports</text>
+
+  <rect x="610" y="839" width="180" height="34" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="700" y="852" text-anchor="middle" font-size="9" font-weight="bold" fill="#2E7D32">🔔 Push Notifications</text>
+  <text x="700" y="867" text-anchor="middle" font-size="7.5" fill="#455A64">Alertes temps réel</text>
+
+  <rect x="805" y="839" width="160" height="34" rx="8" fill="#ECEFF1" stroke="#455A64" stroke-width="1.5"/>
+  <text x="885" y="852" text-anchor="middle" font-size="9" font-weight="bold" fill="#455A64">☁️ Cloud Storage</text>
+  <text x="885" y="867" text-anchor="middle" font-size="7.5" fill="#455A64">Modèles IA • Médias</text>
+
+  <rect x="980" y="839" width="175" height="34" rx="8" fill="#FFEBEE" stroke="#C62828" stroke-width="1.5"/>
+  <text x="1067" y="852" text-anchor="middle" font-size="9" font-weight="bold" fill="#C62828">🏫 Écoles Partenaires</text>
+  <text x="1067" y="867" text-anchor="middle" font-size="7.5" fill="#455A64">API réseau • Licence</text>
+
+  <!-- LEGENDE en bas -->
+  <rect x="40" y="887" width="1120" height="10" rx="5" fill="#1565C0" opacity="0.15"/>
+  <text x="620" y="896" text-anchor="middle" font-size="8" fill="#1565C0" font-weight="bold">SafeChild AI © 2024 — Made in Cameroun 🇨🇲 — Protection numérique intelligente pour les enfants</text>
+</svg>

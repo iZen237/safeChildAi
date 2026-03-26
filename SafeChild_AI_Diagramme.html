@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeChild AI — Diagramme Complet de Fonctionnement</title>
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #455A64; }
+
+/* ─── COULEURS SAFECHILD ───────────────────────────────────── */
+:root {
+  --blue:    #1565C0; --blue-l: #1E88E5; --blue-p: #E3F2FD;
+  --green:   #2E7D32; --green-l:#43A047; --green-p:#E8F5E9;
+  --orange:  #F57C00; --orange-p:#FFF3E0;
+  --red:     #C62828; --red-p:  #FFEBEE;
+  --purple:  #6A1B9A; --purple-p:#F3E5F5;
+  --grey:    #455A64; --grey-l: #ECEFF1; --grey-m: #90A4AE;
+  --yellow:  #F9A825;
+}
+
+/* ─── PAGE A4 POUR IMPRESSION ──────────────────────────────── */
+.page {
+  width: 210mm; min-height: 297mm;
+  margin: 0 auto 8mm auto;
+  background: white;
+  padding: 12mm 12mm 10mm 12mm;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  page-break-after: always;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── EN-TETE DE PAGE ──────────────────────────────────────── */
+.page-header {
+  border-radius: 8px; padding: 10px 16px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: space-between;
+  color: white;
+}
+.page-header h1 { font-size: 15px; font-weight: 700; }
+.page-num { font-size: 10px; opacity: 0.8; white-space: nowrap; }
+.page-subtitle { text-align: center; font-size: 9px; color: var(--grey-m); font-style: italic; margin-bottom: 10px; }
+
+/* ─── SECTION TITLE ────────────────────────────────────────── */
+.section-title {
+  font-size: 10px; font-weight: 700; text-align: center;
+  padding: 4px 0; margin: 8px 0 5px 0; letter-spacing: 0.5px;
+}
+
+/* ─── BOITES GENERIQUES ────────────────────────────────────── */
+.box {
+  border-radius: 8px; padding: 6px 10px;
+  font-size: 8.5px; font-weight: 600;
+  text-align: center; line-height: 1.4;
+}
+.chip {
+  border-radius: 20px; padding: 3px 10px;
+  font-size: 7.5px; font-weight: 700;
+  display: inline-block;
+}
+
+/* ─── FLECHE ───────────────────────────────────────────────── */
+.arrow-down {
+  text-align: center; font-size: 14px; color: var(--grey-m);
+  margin: 2px 0; line-height: 1;
+}
+.arrow-right { font-size: 12px; color: var(--grey-m); }
+
+/* ─── GRILLE ───────────────────────────────────────────────── */
+.row { display: flex; gap: 6px; align-items: stretch; margin-bottom: 6px; }
+.col { flex: 1; }
+
+/* ─── COULEURS BOITES ──────────────────────────────────────── */
+.blue   { background:var(--blue);   color:white; border:none; }
+.blue-p { background:var(--blue-p); color:var(--blue); border:1.5px solid var(--blue); }
+.green  { background:var(--green);  color:white; border:none; }
+.green-p{ background:var(--green-p);color:var(--green);border:1.5px solid var(--green); }
+.orange { background:var(--orange); color:white; border:none; }
+.orange-p{background:var(--orange-p);color:var(--orange);border:1.5px solid var(--orange);}
+.red    { background:var(--red);    color:white; border:none; }
+.red-p  { background:var(--red-p);  color:var(--red); border:1.5px solid var(--red); }
+.purple { background:var(--purple); color:white; border:none; }
+.purple-p{background:var(--purple-p);color:var(--purple);border:1.5px solid var(--purple);}
+.grey-p { background:var(--grey-l); color:var(--grey); border:1.5px solid var(--grey-m); }
+.yellow-p{background:#FFFDE7; color:#F57F17; border:1.5px solid var(--yellow);}
+
+/* ─── DIVIDER ──────────────────────────────────────────────── */
+.divider { border: none; border-top: 1px dashed var(--grey-l); margin: 6px 0; }
+.divider-solid { border: none; border-top: 1.5px solid var(--grey-l); margin: 8px 0; }
+
+/* ─── TABLE DB ──────────────────────────────────────────────── */
+.db-table { border-radius: 8px; overflow: hidden; font-size: 7.5px; }
+.db-table .db-header { padding: 5px 8px; font-weight: 700; font-size: 8.5px; color: white; }
+.db-table .db-row { padding: 3px 8px; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.db-table .db-row:nth-child(odd) { background: rgba(0,0,0,0.02); }
+.db-row .field-name { font-weight: 600; }
+.db-row .field-type { color: var(--grey-m); font-style: italic; }
+.db-row .field-note { font-size: 6.5px; color: var(--orange); font-weight: 700; }
+
+/* ─── BADGE ─────────────────────────────────────────────────── */
+.badge { border-radius: 4px; padding: 1px 5px; font-size: 6px; font-weight: 700; color: white; display: inline-block; }
+.badge-red    { background: var(--red); }
+.badge-orange { background: var(--orange); }
+.badge-blue   { background: var(--blue); }
+.badge-green  { background: var(--green); }
+
+/* ─── FOOTER PAGE ───────────────────────────────────────────── */
+.page-footer {
+  position: absolute; bottom: 8mm; left: 12mm; right: 12mm;
+  border-top: 1px solid var(--grey-l);
+  padding-top: 4px;
+  font-size: 7px; color: var(--grey-m); text-align: center;
+}
+
+/* ─── PRINT STYLES ──────────────────────────────────────────── */
+@media print {
+  body { background: white; }
+  .page { box-shadow: none; margin: 0; }
+  @page { size: A4; margin: 0; }
+}
+
+/* ─── COUVERTURE ────────────────────────────────────────────── */
+.cover-hero {
+  background: linear-gradient(135deg, #1565C0 0%, #0D47A1 60%, #1B5E20 100%);
+  border-radius: 12px; padding: 30px 20px 24px;
+  text-align: center; color: white; margin-bottom: 14px;
+  position: relative; overflow: hidden;
+}
+.cover-hero::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.cover-hero::after {
+  content: ''; position: absolute; bottom: -30px; left: -30px;
+  width: 140px; height: 140px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.cover-shield { font-size: 52px; margin-bottom: 10px; }
+.cover-title  { font-size: 30px; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.5px; }
+.cover-sub    { font-size: 11px; opacity: 0.88; margin-bottom: 6px; }
+.cover-badge  { display: inline-block; background: var(--orange); border-radius: 20px; padding: 3px 14px; font-size: 9px; font-weight: 700; margin-top: 6px; }
+
+/* ─── PIPELINE STEP ─────────────────────────────────────────── */
+.pipeline { display: flex; flex-direction: column; gap: 4px; }
+.pipeline-step {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px; border-radius: 6px; font-size: 8px;
+}
+.step-num {
+  width: 20px; height: 20px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 9px; flex-shrink: 0; color: white;
+}
+
+/* ─── FLOW COLUMN ───────────────────────────────────────────── */
+.flow-col {
+  display: flex; flex-direction: column; gap: 3px; align-items: center;
+}
+.flow-label {
+  border-radius: 6px; padding: 5px 8px;
+  font-size: 7.5px; font-weight: 700; text-align: center;
+  line-height: 1.4; width: 100%;
+}
+
+/* ─── DIAMOND ───────────────────────────────────────────────── */
+.diamond-wrap { text-align: center; margin: 4px 0; }
+.diamond {
+  display: inline-block; background: #F9A825;
+  transform: rotate(45deg); width: 60px; height: 60px;
+  position: relative;
+}
+.diamond-text {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-size: 8px; font-weight: 700; color: #3E2723;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE 1 : COUVERTURE                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover-hero">
+    <div class="cover-shield">🛡️</div>
+    <div class="cover-title">SafeChild AI</div>
+    <div class="cover-sub">Système Intelligent de Protection Numérique pour Enfants</div>
+    <div class="cover-sub">Made in Cameroun 🇨🇲</div>
+    <div class="cover-badge">MVP v1.0 — 2024</div>
+  </div>
+
+  <div style="text-align:center; margin-bottom:12px;">
+    <div style="font-size:15px; font-weight:800; color:var(--blue); margin-bottom:3px;">DIAGRAMME COMPLET DE FONCTIONNEMENT</div>
+    <div style="font-size:9px; color:var(--grey-m); font-style:italic;">Architecture • Flux de données • Parcours utilisateurs • Base de données • Modèle économique</div>
+  </div>
+
+  <div style="background:var(--orange); height:3px; border-radius:2px; margin-bottom:12px;"></div>
+
+  <!-- 4 pilliers -->
+  <div class="row" style="margin-bottom:12px;">
+    <div class="box blue-p col" style="padding:10px 6px;">📱 <strong>Application Flutter</strong><br><span style="font-size:7px;">iOS &amp; Android</span></div>
+    <div class="box green-p col" style="padding:10px 6px;">🔧 <strong>Backend FastAPI</strong><br><span style="font-size:7px;">Python 3.10+</span></div>
+    <div class="box orange-p col" style="padding:10px 6px;">🤖 <strong>Moteur IA</strong><br><span style="font-size:7px;">Filtrage contenu</span></div>
+    <div class="box purple-p col" style="padding:10px 6px;">📊 <strong>Dashboard</strong><br><span style="font-size:7px;">Parent &amp; École</span></div>
+  </div>
+
+  <!-- Sommaire -->
+  <div style="border:1.5px solid var(--blue-p); border-radius:8px; padding:10px 14px;">
+    <div style="font-size:10px; font-weight:700; color:var(--blue); margin-bottom:8px; text-align:center;">📋 SOMMAIRE</div>
+    <table style="width:100%; font-size:8.5px; border-collapse:collapse;">
+      <tr style="background:var(--blue-p);"><td style="padding:4px 8px; border-radius:4px; font-weight:700; color:var(--blue);">1.</td><td style="padding:4px 8px; color:var(--grey);">Vue d'ensemble de l'architecture globale</td></tr>
+      <tr><td style="padding:4px 8px; font-weight:700; color:var(--blue);">2.</td><td style="padding:4px 8px; color:var(--grey);">Parcours d'inscription et d'authentification</td></tr>
+      <tr style="background:var(--blue-p);"><td style="padding:4px 8px; border-radius:4px; font-weight:700; color:var(--blue);">3.</td><td style="padding:4px 8px; color:var(--grey);">Flux de navigation et filtrage IA</td></tr>
+      <tr><td style="padding:4px 8px; font-weight:700; color:var(--blue);">4.</td><td style="padding:4px 8px; color:var(--grey);">Gestion des enfants et système d'alertes</td></tr>
+      <tr style="background:var(--blue-p);"><td style="padding:4px 8px; font-weight:700; color:var(--blue);">5.</td><td style="padding:4px 8px; color:var(--grey);">Tableau de bord parent et rapports</td></tr>
+      <tr><td style="padding:4px 8px; font-weight:700; color:var(--blue);">6.</td><td style="padding:4px 8px; color:var(--grey);">Diagramme de base de données</td></tr>
+      <tr style="background:var(--blue-p);"><td style="padding:4px 8px; font-weight:700; color:var(--blue);">7.</td><td style="padding:4px 8px; color:var(--grey);">Modèle économique et déploiement</td></tr>
+    </table>
+  </div>
+
+  <div class="page-footer">© 2024 SafeChild AI — Made in Cameroun 🇨🇲 — Tous droits réservés | Document généré automatiquement</div>
+</div>
+
+<!-- PAGE 2 : ARCHITECTURE GLOBALE -->
+<div class="page">
+  <div class="page-header" style="background:var(--blue);">
+    <h1>1. Architecture Globale de SafeChild AI</h1>
+    <span class="page-num">Page 1 / 7</span>
+  </div>
+  <div class="page-subtitle">Vue d'ensemble des 7 couches de l'application et leurs interactions</div>
+
+  <!-- COUCHE 1: UTILISATEURS -->
+  <div class="section-title" style="color:var(--blue);">① COUCHE UTILISATEURS</div>
+  <div class="row">
+    <div class="box blue-p col">👨‍👩‍👧 Parent</div>
+    <div class="box green-p col">👶 Enfant</div>
+    <div class="box orange-p col">🏫 École / Cybercafé</div>
+    <div class="box purple-p col">👨‍💼 Administrateur</div>
+  </div>
+  <div class="arrow-down">↓</div>
+
+  <!-- COUCHE 2: APP MOBILE -->
+  <div class="section-title" style="color:var(--green);">② APPLICATION MOBILE — Flutter (iOS &amp; Android)</div>
+  <div class="row">
+    <div class="box blue-p col">🔐 Auth &amp; Login</div>
+    <div class="box blue-p col">🏠 Dashboard Parent</div>
+    <div class="box green-p col">👶 Gestion Enfants</div>
+    <div class="box orange-p col">🔔 Alertes Temps Réel</div>
+    <div class="box purple-p col">📊 Rapports &amp; Stats</div>
+    <div class="box green-p col">🎮 Mode Enfant</div>
+  </div>
+  <div class="arrow-down">↓</div>
+
+  <!-- COUCHE 3: API -->
+  <div class="section-title" style="color:var(--orange);">③ API REST — FastAPI + Authentification JWT</div>
+  <div class="box orange-p" style="padding:6px; font-size:8px;">
+    <span class="chip orange-p">POST /auth</span>&nbsp;
+    <span class="chip green-p">GET /children</span>&nbsp;
+    <span class="chip blue-p">POST /filter/check-url</span>&nbsp;
+    <span class="chip red-p">GET /alerts</span>&nbsp;
+    <span class="chip purple-p">GET /reports</span>&nbsp;
+    <span class="chip grey-p">GET /health</span>
+  </div>
+  <div class="arrow-down">↓</div>
+
+  <!-- COUCHE 4: SERVICES -->
+  <div class="section-title" style="color:var(--red);">④ SERVICES BACKEND — Python 3.10+</div>
+  <div class="row">
+    <div class="box red-p col">🔑 Auth Service</div>
+    <div class="box green-p col">👶 Children Service</div>
+    <div class="box orange-p col">🚨 Alert Service</div>
+    <div class="box purple-p col">📈 Report Service</div>
+    <div class="box blue-p col">🔍 Filter Service</div>
+    <div class="box grey-p col">🤖 AI Classifier</div>
+  </div>
+  <div class="arrow-down">↓</div>
+
+  <!-- COUCHE 5: IA -->
+  <div class="section-title" style="color:var(--purple);">⑤ MOTEUR IA — Analyse &amp; Filtrage de Contenu</div>
+  <div class="row">
+    <div class="box blue-p col">🔗 Analyse URL / Domaine</div>
+    <div class="box green-p col">📝 Analyse Texte / Contenu</div>
+    <div class="box orange-p col">🏷️ Classification Multilingue</div>
+    <div class="box purple-p col">📋 Score de Confiance</div>
+  </div>
+  <div class="arrow-down">↓</div>
+
+  <!-- COUCHE 6: BASE DE DONNEES -->
+  <div class="section-title" style="color:var(--blue);">⑥ BASE DE DONNÉES — SQLite (MVP) → PostgreSQL (Production)</div>
+  <div class="row">
+    <div class="box blue-p col">👤 users</div>
+    <div class="box green-p col">👶 children</div>
+    <div class="box red-p col">🚨 alerts</div>
+    <div class="box orange-p col">🌐 browsing_history</div>
+    <div class="box purple-p col">💳 subscriptions</div>
+    <div class="box grey-p col">🚫 blocked_sites</div>
+  </div>
+  <div class="arrow-down">↓</div>
+
+  <!-- COUCHE 7: SERVICES EXTERNES -->
+  <div class="section-title" style="color:var(--orange);">⑦ SERVICES EXTERNES &amp; INTÉGRATIONS</div>
+  <div class="row">
+    <div class="box yellow-p col">📱 MTN Mobile Money</div>
+    <div class="box orange-p col">🟠 Orange Money</div>
+    <div class="box blue-p col">📧 SMTP Email</div>
+    <div class="box green-p col">🔔 Push Notifications</div>
+    <div class="box grey-p col">☁️ Cloud Storage</div>
+  </div>
+
+  <hr class="divider-solid" style="margin-top:8px;">
+  <!-- LEGENDE -->
+  <div class="row" style="margin-top:4px;">
+    <div class="chip blue-p">Frontend Flutter</div>&nbsp;
+    <div class="chip green-p">Services Backend</div>&nbsp;
+    <div class="chip orange-p">API &amp; Intégrations</div>&nbsp;
+    <div class="chip purple-p">Analyse &amp; Rapports</div>&nbsp;
+    <div class="chip grey-p">Base de données</div>
+  </div>
+
+  <div class="page-footer">SafeChild AI — Architecture Globale | Page 1/7</div>
+</div>
